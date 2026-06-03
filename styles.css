@@ -1,0 +1,790 @@
+/* ==========================================================================
+   Design System & Variables
+   ========================================================================== */
+:root {
+    /* Fonts */
+    --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+    --font-display: 'Outfit', system-ui, -apple-system, sans-serif;
+
+    /* Colors */
+    --bg-main: #0b0b0e;
+    --bg-card: #121218;
+    --bg-input: #181824;
+    --border-color: #27273a;
+    --border-hover: #3f3f5a;
+    --border-focus: #6366f1;
+    
+    --primary: #6366f1;
+    --primary-gradient: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
+    --primary-hover-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 100%);
+    
+    --text-main: #f4f4f7;
+    --text-muted: #8f8f9e;
+    --text-inverse: #ffffff;
+    
+    /* Semantic Colors */
+    --error: #ef4444;
+    --error-bg: rgba(239, 68, 68, 0.1);
+    --success: #22c55e;
+    --success-bg: rgba(34, 197, 94, 0.1);
+    --warning: #f59e0b;
+    
+    /* Shadow & Effects */
+    --shadow-accent: 0 0 20px rgba(99, 102, 241, 0.3);
+    --shadow-glow: 0 0 40px rgba(168, 85, 247, 0.15);
+    --shadow-card: 0 20px 40px rgba(0, 0, 0, 0.5);
+    
+    /* Transitions */
+    --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-medium: 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+    --transition-slow: 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* ==========================================================================
+   Resets & Base Styles
+   ========================================================================== */
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-main);
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    min-height: 100vh;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+a {
+    color: var(--primary);
+    text-decoration: none;
+    transition: color var(--transition-fast);
+}
+
+a:hover {
+    text-decoration: underline;
+    color: #818cf8;
+}
+
+/* ==========================================================================
+   Page Layout & Split Screen
+   ========================================================================== */
+.signup-wrapper {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    min-height: 100vh;
+    width: 100vw;
+    position: relative;
+    overflow: hidden;
+}
+
+/* --- Left Panel (Visual Side) --- */
+.visual-panel {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+    overflow: hidden;
+    background-color: #050508;
+}
+
+.visual-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('assets/branding_visual.png');
+    background-size: cover;
+    background-position: center;
+    z-index: 1;
+    transform: scale(1.02);
+    animation: panBackground 30s ease-in-out infinite alternate;
+}
+
+.visual-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, rgba(11, 11, 14, 0.85) 0%, rgba(11, 11, 14, 0.5) 50%, rgba(11, 11, 14, 0.9) 100%);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 48px;
+}
+
+/* Branding Content styling */
+.brand-logo-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo {
+    width: 32px;
+    height: 32px;
+    color: var(--primary);
+    filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.6));
+}
+
+.brand-name {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: -0.02em;
+    background: var(--primary-gradient);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.visual-content {
+    max-width: 480px;
+    margin-bottom: 60px;
+}
+
+.visual-heading {
+    font-family: var(--font-display);
+    font-size: 3rem;
+    font-weight: 800;
+    line-height: 1.15;
+    letter-spacing: -0.03em;
+    margin-bottom: 20px;
+    background: linear-gradient(135deg, #ffffff 0%, #d1d1e0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.visual-text {
+    color: var(--text-muted);
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.visual-footer {
+    color: #52526b;
+    font-size: 0.85rem;
+}
+
+/* --- Right Panel (Form Side) --- */
+.form-panel {
+    background-color: var(--bg-main);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    z-index: 3;
+    box-shadow: -10px 0 30px rgba(0, 0, 0, 0.25);
+    height: 100vh;
+}
+
+.form-scroll-container {
+    width: 100%;
+    height: 100%;
+    overflow-y: auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 60px 40px;
+}
+
+/* Custom Scrollbar for Form Scroll */
+.form-scroll-container::-webkit-scrollbar {
+    width: 6px;
+}
+.form-scroll-container::-webkit-scrollbar-track {
+    background: var(--bg-main);
+}
+.form-scroll-container::-webkit-scrollbar-thumb {
+    background: var(--border-color);
+    border-radius: 10px;
+}
+.form-scroll-container::-webkit-scrollbar-thumb:hover {
+    background: var(--border-hover);
+}
+
+.form-container {
+    width: 100%;
+    max-width: 420px;
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.form-header h2 {
+    font-family: var(--font-display);
+    font-size: 2.2rem;
+    font-weight: 700;
+    letter-spacing: -0.02em;
+    margin-bottom: 8px;
+    color: var(--text-main);
+}
+
+.form-header p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+}
+
+/* ==========================================================================
+   Form Controls & Elements
+   ========================================================================== */
+#signup-form {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.input-group {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    position: relative;
+}
+
+.input-wrapper {
+    position: relative;
+    display: flex;
+    align-items: center;
+    background-color: var(--bg-input);
+    border: 1.5px solid var(--border-color);
+    border-radius: 12px;
+    transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--border-focus);
+    box-shadow: var(--shadow-accent);
+}
+
+/* Input Fields styling */
+.input-wrapper input {
+    width: 100%;
+    padding: 18px 48px 18px 48px;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: var(--text-main);
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    transition: color var(--transition-fast);
+}
+
+/* Password field specific right padding for the eye button */
+#password-group .input-wrapper input {
+    padding-right: 52px;
+}
+
+/* Inline Icons styling */
+.input-icon {
+    position: absolute;
+    left: 16px;
+    width: 20px;
+    height: 20px;
+    color: var(--text-muted);
+    pointer-events: none;
+    transition: color var(--transition-fast);
+}
+
+.input-wrapper:focus-within .input-icon {
+    color: var(--primary);
+}
+
+/* Floating Label styling */
+.floating-label {
+    position: absolute;
+    left: 48px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+    transition: transform var(--transition-fast), top var(--transition-fast), left var(--transition-fast), color var(--transition-fast), font-size var(--transition-fast);
+    transform-origin: left top;
+    z-index: 1;
+}
+
+/* Animate label up when focused or contains text */
+.input-wrapper input:focus ~ .floating-label,
+.input-wrapper input:not(:placeholder-shown) ~ .floating-label {
+    top: 0;
+    left: 16px;
+    transform: translateY(-50%) scale(0.8);
+    color: var(--primary);
+    background-color: var(--bg-main); /* Match main form panel background */
+    padding: 0 6px;
+}
+
+/* Error states for Inputs */
+.input-group.has-error .input-wrapper {
+    border-color: var(--error);
+}
+
+.input-group.has-error .input-wrapper:focus-within {
+    box-shadow: 0 0 15px rgba(239, 68, 68, 0.2);
+}
+
+.input-group.has-error .input-icon {
+    color: var(--error);
+}
+
+.input-group.has-error .floating-label {
+    color: var(--error);
+}
+
+.error-message {
+    font-size: 0.8rem;
+    color: var(--error);
+    display: none;
+    margin-top: 4px;
+    animation: fadeIn var(--transition-fast) forwards;
+}
+
+.input-group.has-error .error-message {
+    display: block;
+}
+
+/* Password Toggle Visibility Button */
+.toggle-visibility {
+    position: absolute;
+    right: 16px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: var(--text-muted);
+    padding: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: color var(--transition-fast);
+    z-index: 2;
+}
+
+.toggle-visibility:hover {
+    color: var(--text-main);
+}
+
+.toggle-visibility svg {
+    width: 20px;
+    height: 20px;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* ==========================================================================
+   Password Strength Meter
+   ========================================================================== */
+.strength-meter-container {
+    margin-top: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    animation: fadeIn var(--transition-fast) forwards;
+}
+
+.strength-bar-wrapper {
+    height: 4px;
+    width: 100%;
+    background-color: var(--border-color);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.strength-bar {
+    height: 100%;
+    width: 0%;
+    border-radius: 2px;
+    transition: width var(--transition-medium), background-color var(--transition-medium);
+}
+
+.strength-text {
+    font-size: 0.8rem;
+    font-weight: 500;
+    color: var(--text-muted);
+    transition: color var(--transition-fast);
+}
+
+.password-requirements {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
+    margin-top: 4px;
+}
+
+.requirement-item {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    transition: color var(--transition-fast);
+}
+
+.req-icon {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--border-color);
+    display: inline-block;
+    transition: background-color var(--transition-fast), transform var(--transition-fast);
+    flex-shrink: 0;
+}
+
+/* Success requirements classes */
+.requirement-item.valid {
+    color: var(--text-main);
+}
+
+.requirement-item.valid .req-icon {
+    background-color: var(--success);
+    transform: scale(1.2);
+}
+
+/* ==========================================================================
+   Checkbox Styling
+   ========================================================================== */
+.checkbox-group {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.custom-checkbox-container {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    cursor: pointer;
+    font-size: 0.88rem;
+    user-select: none;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.custom-checkbox-container input {
+    position: absolute;
+    opacity: 0;
+    cursor: pointer;
+    height: 0;
+    width: 0;
+}
+
+.checkmark {
+    position: relative;
+    height: 18px;
+    width: 18px;
+    background-color: var(--bg-input);
+    border: 1.5px solid var(--border-color);
+    border-radius: 5px;
+    margin-right: 10px;
+    margin-top: 2px;
+    flex-shrink: 0;
+    transition: background-color var(--transition-fast), border-color var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.custom-checkbox-container:hover input ~ .checkmark {
+    border-color: var(--border-hover);
+}
+
+.custom-checkbox-container input:focus-visible ~ .checkmark {
+    border-color: var(--border-focus);
+    box-shadow: var(--shadow-accent);
+}
+
+.custom-checkbox-container input:checked ~ .checkmark {
+    background-color: var(--primary);
+    border-color: var(--primary);
+}
+
+.checkmark svg {
+    width: 12px;
+    height: 12px;
+    color: var(--text-inverse);
+    display: none;
+}
+
+.custom-checkbox-container input:checked ~ .checkmark svg {
+    display: block;
+}
+
+.inline-link {
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+.checkbox-group.has-error .checkmark {
+    border-color: var(--error);
+}
+
+.checkbox-group.has-error .error-message {
+    display: block;
+    margin-left: 28px;
+}
+
+/* ==========================================================================
+   Submit Button
+   ========================================================================== */
+.submit-btn {
+    position: relative;
+    background: var(--primary-gradient);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 12px;
+    padding: 16px;
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 8px;
+}
+
+.submit-btn:hover {
+    background: var(--primary-hover-gradient);
+    box-shadow: var(--shadow-accent);
+}
+
+.submit-btn:active {
+    transform: scale(0.98);
+}
+
+/* Loading Spinner */
+.spinner {
+    animation: rotate 2s linear infinite;
+    width: 24px;
+    height: 24px;
+}
+
+.spinner .path {
+    stroke: var(--text-inverse);
+    stroke-linecap: round;
+    animation: dash 1.5s ease-in-out infinite;
+}
+
+/* ==========================================================================
+   Form Footer
+   ========================================================================== */
+.form-footer {
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+.footer-link {
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Success Overlay Screen
+   ========================================================================== */
+.success-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: var(--bg-main);
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--transition-medium);
+}
+
+.success-overlay.active {
+    opacity: 1;
+    pointer-events: auto;
+}
+
+.success-card {
+    max-width: 400px;
+    width: 100%;
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-color);
+    border-radius: 24px;
+    padding: 40px;
+    text-align: center;
+    box-shadow: var(--shadow-card);
+    transform: translateY(20px);
+    transition: transform var(--transition-medium);
+}
+
+.success-overlay.active .success-card {
+    transform: translateY(0);
+}
+
+.success-icon-container {
+    width: 72px;
+    height: 72px;
+    margin: 0 auto 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Animated Checkmark */
+.checkmark-success {
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    display: block;
+    stroke-width: 3;
+    stroke: var(--success);
+    stroke-miterlimit: 10;
+    box-shadow: inset 0px 0px 0px var(--success);
+    animation: fillSuccess .4s ease-in-out .4s forwards, scaleSuccess .3s ease-in-out .9s both;
+}
+
+.checkmark-circle {
+    stroke-dasharray: 166;
+    stroke-dashoffset: 166;
+    stroke-width: 3;
+    stroke-miterlimit: 10;
+    stroke: var(--success);
+    fill: none;
+    animation: strokeSuccess 0.6s cubic-bezier(0.65, 0, 0.45, 1) forwards;
+}
+
+.checkmark-check {
+    transform-origin: 50% 50%;
+    stroke-dasharray: 48;
+    stroke-dashoffset: 48;
+    stroke-width: 3;
+    animation: strokeSuccess 0.3s cubic-bezier(0.65, 0, 0.45, 1) 0.6s forwards;
+}
+
+.success-heading {
+    font-family: var(--font-display);
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 12px;
+}
+
+.success-text {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+    margin-bottom: 28px;
+}
+
+.success-btn {
+    width: 100%;
+    background: var(--primary-gradient);
+    color: var(--text-inverse);
+    border: none;
+    border-radius: 12px;
+    padding: 14px;
+    font-family: var(--font-sans);
+    font-size: 0.95rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: box-shadow var(--transition-fast), transform var(--transition-fast);
+}
+
+.success-btn:hover {
+    background: var(--primary-hover-gradient);
+    box-shadow: var(--shadow-accent);
+}
+
+.success-btn:active {
+    transform: scale(0.98);
+}
+
+/* ==========================================================================
+   Animations
+   ========================================================================== */
+@keyframes panBackground {
+    0% { transform: scale(1.02) translate(0, 0); }
+    100% { transform: scale(1.08) translate(-1%, -1%); }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes shake {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
+
+.shake {
+    animation: shake 0.35s cubic-bezier(.36,.07,.19,.97) both;
+}
+
+@keyframes rotate {
+    100% { transform: rotate(360deg); }
+}
+
+@keyframes dash {
+    0% {
+        stroke-dasharray: 1, 150;
+        stroke-dashoffset: 0;
+    }
+    50% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -35;
+    }
+    100% {
+        stroke-dasharray: 90, 150;
+        stroke-dashoffset: -124;
+    }
+}
+
+@keyframes strokeSuccess {
+    100% { stroke-dashoffset: 0; }
+}
+
+@keyframes scaleSuccess {
+    0%, 100% { transform: none; }
+    50% { transform: scale3d(1.1, 1.1, 1); }
+}
+
+@keyframes fillSuccess {
+    100% { box-shadow: inset 0px 0px 0px 30px rgba(34, 197, 94, 0.1); }
+}
+
+/* ==========================================================================
+   Responsive Media Queries
+   ========================================================================== */
+@media (max-width: 1024px) {
+    .signup-wrapper {
+        grid-template-columns: 1fr;
+    }
+    
+    .visual-panel {
+        display: none;
+    }
+    
+    .form-panel {
+        box-shadow: none;
+        height: auto;
+        min-height: 100vh;
+    }
+    
+    .form-scroll-container {
+        padding: 48px 24px;
+        align-items: flex-start;
+    }
+    
+    .form-container {
+        margin: 0 auto;
+    }
+}

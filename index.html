@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create Your Account | Premium Signup</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Main Stylesheet -->
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <main class="signup-wrapper">
+        <!-- Brand Visual Side (Left Panel) -->
+        <section class="visual-panel">
+            <div class="visual-background"></div>
+            <div class="visual-overlay">
+                <div class="brand-logo-container">
+                    <svg class="brand-logo" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2L2 7L12 12L22 7L12 2Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 17L12 22L22 17" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M2 12L12 17L22 12" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                    <span class="brand-name">Aetheria</span>
+                </div>
+                
+                <div class="visual-content">
+                    <h1 class="visual-heading">Start your creative journey with us.</h1>
+                    <p class="visual-text">Access next-generation developer tools, AI-powered design systems, and collaborate with creators worldwide.</p>
+                </div>
+                
+                <div class="visual-footer">
+                    <p>© 2026 Aetheria Inc. All rights reserved.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Form Interaction Side (Right Panel) -->
+        <section class="form-panel">
+            <div class="form-scroll-container">
+                <div class="form-container">
+                    <!-- Form Header -->
+                    <header class="form-header">
+                        <h2>Create your account</h2>
+                        <p>Join our community. Simple, fast and secure.</p>
+                    </header>
+
+                    <!-- Signup Form -->
+                    <form id="signup-form" novalidate>
+                        <!-- Full Name Group -->
+                        <div class="input-group" id="name-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M20 21V19C20 17.9391 19.5786 16.9217 18.8284 16.1716C18.0783 15.4214 17.0609 15 16 15H8C6.93913 15 5.92172 15.4214 5.17157 16.1716C4.42143 16.9217 4 17.9391 4 19V21" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M12 11C14.2091 11 16 9.20914 16 7C16 4.79086 14.2091 3 12 3C9.79086 3 8 4.79086 8 7C8 9.20914 9.79086 11 12 11Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="text" id="full-name" name="name" autocomplete="name" required placeholder=" ">
+                                <label for="full-name" class="floating-label">Full Name</label>
+                            </div>
+                            <span class="error-message" id="name-error">Please enter your name</span>
+                        </div>
+
+                        <!-- Email Group -->
+                        <div class="input-group" id="email-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M4 4H20C21.1 4 22 4.9 22 6V18C22 19.1 21.1 20 20 20H4C2.9 20 2 19.1 2 18V6C2 4.9 2.9 4 4 4Z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M22 6L12 13L2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="email" id="email" name="email" autocomplete="email" required placeholder=" ">
+                                <label for="email" class="floating-label">Email Address</label>
+                            </div>
+                            <span class="error-message" id="email-error">Please enter a valid email address</span>
+                        </div>
+
+                        <!-- Password Group -->
+                        <div class="input-group" id="password-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="password" id="password" name="password" autocomplete="new-password" required placeholder=" ">
+                                <label for="password" class="floating-label">Password</label>
+                                <button type="button" id="password-toggle" class="toggle-visibility" aria-label="Toggle password visibility">
+                                    <svg class="eye-icon-show" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M1 12S5 4 12 4s11 8 11 8-4 8-12 8-11-8-11-8z" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <circle cx="12" cy="12" r="3" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                    <svg class="eye-icon-hide hidden" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M17.94 17.94A10.07 10.07 0 0112 20c-7 0-11-8-11-8a18.45 18.45 0 015.06-5.94M9.9 4.24A9.12 9.12 0 0112 4c7 0 11 8 11 8a18.5 18.5 0 01-2.16 3.19m-6.72-1.07a3 3 0 11-4.24-4.24" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <line x1="1" y1="1" x2="23" y2="23" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </button>
+                            </div>
+                            <!-- Strength Meter -->
+                            <div class="strength-meter-container">
+                                <div class="strength-bar-wrapper">
+                                    <div class="strength-bar" id="strength-bar"></div>
+                                </div>
+                                <span class="strength-text" id="strength-text">Password Strength</span>
+                                <ul class="password-requirements" id="password-requirements">
+                                    <li data-requirement="length" class="requirement-item">
+                                        <span class="req-icon"></span> At least 8 characters
+                                    </li>
+                                    <li data-requirement="uppercase" class="requirement-item">
+                                        <span class="req-icon"></span> One uppercase letter
+                                    </li>
+                                    <li data-requirement="number" class="requirement-item">
+                                        <span class="req-icon"></span> One number
+                                    </li>
+                                    <li data-requirement="special" class="requirement-item">
+                                        <span class="req-icon"></span> One special character
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <!-- Confirm Password Group -->
+                        <div class="input-group" id="confirm-password-group">
+                            <div class="input-wrapper">
+                                <svg class="input-icon" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <rect x="3" y="11" width="18" height="11" rx="2" ry="2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                    <path d="M7 11V7C7 5.67392 7.52678 4.40215 8.46447 3.46447C9.40215 2.52678 10.6739 2 12 2C13.3261 2 14.5979 2.52678 15.5355 3.46447C16.4732 4.40215 17 5.67392 17 7V11" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                                </svg>
+                                <input type="password" id="confirm-password" name="confirmPassword" autocomplete="new-password" required placeholder=" ">
+                                <label for="confirm-password" class="floating-label">Confirm Password</label>
+                            </div>
+                            <span class="error-message" id="confirm-password-error">Passwords do not match</span>
+                        </div>
+
+                        <!-- Terms and Conditions Group -->
+                        <div class="checkbox-group" id="terms-group">
+                            <label class="custom-checkbox-container">
+                                <input type="checkbox" id="terms" name="terms" required>
+                                <span class="checkmark">
+                                    <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                        <path d="M20 6L9 17L4 12" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                    </svg>
+                                </span>
+                                <span class="checkbox-text">
+                                    I agree to the <a href="#" class="inline-link">Terms of Service</a> and <a href="#" class="inline-link">Privacy Policy</a>
+                                </span>
+                            </label>
+                            <span class="error-message" id="terms-error">You must accept the terms & conditions</span>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button type="submit" id="submit-btn" class="submit-btn">
+                            <span class="btn-text">Create Account</span>
+                            <span class="btn-loader hidden">
+                                <svg class="spinner" viewBox="0 0 50 50">
+                                    <circle class="path" cx="25" cy="25" r="20" fill="none" stroke-width="5"></circle>
+                                </svg>
+                            </span>
+                        </button>
+                    </form>
+
+                    <!-- Form Footer -->
+                    <footer class="form-footer">
+                        <p>Already have an account? <a href="#" class="footer-link">Sign In</a></p>
+                    </footer>
+                </div>
+            </div>
+        </section>
+        
+        <!-- Registration Success Overlay -->
+        <section class="success-overlay" id="success-screen">
+            <div class="success-card">
+                <div class="success-icon-container">
+                    <svg class="checkmark-success" viewBox="0 0 52 52" xmlns="http://www.w3.org/2000/svg">
+                        <circle class="checkmark-circle" cx="26" cy="26" r="25" fill="none"/>
+                        <path class="checkmark-check" fill="none" d="M14.1 27.2l7.1 7.2 16.7-16.8"/>
+                    </svg>
+                </div>
+                <h2 class="success-heading">Welcome aboard!</h2>
+                <p class="success-text">Your account has been created successfully. A verification link has been sent to your email address.</p>
+                <button type="button" class="success-btn" id="continue-btn">Continue to Dashboard</button>
+            </div>
+        </section>
+    </main>
+
+    <!-- Main JavaScript File -->
+    <script src="app.js"></script>
+</body>
+</html>
